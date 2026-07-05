@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="min-h-screen bg-slate-50/50 p-6">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
+        <div>
+            <h1 class="text-3xl font-black text-slate-800 tracking-tight">Daftar Stok Buku</h1>
+            <p class="text-sm text-slate-500 mt-1">Kelola informasi data buku dan inventaris toko Anda dengan mudah.</p>
+        </div>
+        <div>
+            <a href="{{ url_for('.tambah_buku') }}" class="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm rounded-xl shadow-sm transition">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+                Tambah Buku Baru
+            </a>
+        </div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="mb-6 p-4 rounded-xl bg-green-50 border border-green-200 text-green-700 font-medium text-sm flex items-center gap-2">
+                    ✅ {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 max-w-xs mb-8">
+        <span class="text-xs font-bold text-slate-400 tracking-wider uppercase">Total Varian Buku</span>
+        <h2 class="text-3xl font-black text-slate-800 mt-1">{{ total_varian }} Judul</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {% for book in books %}
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-md transition duration-300 flex flex-col justify-between">
+            <div>
+                <img src="{{ book.gambar }}" alt="Cover Buku" class="w-full h-56 object-cover bg-slate-100">
+                <div class="p-5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-bold px-2.5 py-1 bg-blue-50 text-blue-600 rounded-full uppercase tracking-wider">Stok: {{ book.stok }}</span>
+                        <span class="text-xs text-slate-400 font-mono">ID: #00{{ book.id }}</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-800 mt-3 line-clamp-1 hover:text-blue-600 transition cursor-pointer">{{ book.judul }}</h3>
+                    <p class="text-slate-500 text-xs mt-1.5 leading-relaxed line-clamp-2">{{ book.deskripsi }}</p>
+                </div>
+            </div>
+            
+            <div class="p-5 pt-0">
+                <div class="flex items-center justify-between pt-4 border-t border-slate-50">
+                    <div class="flex flex-col">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Harga</span>
+                        <span class="font-black text-xl text-slate-800">Rp {{ "{:,}".format(book.harga) }}</span>
+                    </div>
+                    <a href="{{ url_for('.add_to_cart', book_id=book.id) }}" class="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-sm transition flex items-center gap-1.5">
+                        🛒 Beli Buku
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
